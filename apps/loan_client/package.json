@@ -1,0 +1,21 @@
+{
+  "name": "@org/loan_client",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@radix-ui/react-avatar": "*",
+    "axios": "*",
+    "better-auth": "*",
+    "class-variance-authority": "*",
+    "clsx": "*",
+    "lucide-react": "*",
+    "radix-ui": "*",
+    "react": "*",
+    "react-dom": "*",
+    "react-router-dom": "*",
+    "recharts": "^2.15.0",
+    "tailwind-merge": "*",
+    "tw-animate-css": "*",
+    "zod": "*"
+  }
+}

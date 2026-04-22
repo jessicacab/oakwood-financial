@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../src/modules/dashboard/dashboard.controller.ts"],
+  "sourcesContent": ["import type { FastifyRequest, FastifyReply } from 'fastify';\nimport { DashboardService } from './dashboard.service';\n\nconst service = new DashboardService();\n\nexport const dashboardController = {\n  /** GET /api/dashboard */\n  async getDashboard(_req: FastifyRequest, reply: FastifyReply) {\n    const data = await service.getDashboardData();\n    return reply.send({ data });\n  },\n};\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACA,uBAAiC;AAEjC,MAAM,UAAU,IAAI,kCAAiB;AAE9B,MAAM,sBAAsB;AAAA;AAAA,EAEjC,MAAM,aAAa,MAAsB,OAAqB;AAC5D,UAAM,OAAO,MAAM,QAAQ,iBAAiB;AAC5C,WAAO,MAAM,KAAK,EAAE,KAAK,CAAC;AAAA,EAC5B;AACF;",
+  "names": []
+}

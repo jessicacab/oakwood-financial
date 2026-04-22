@@ -1,0 +1,1 @@
+ALTER TABLE "loan_applications" ALTER COLUMN "status" SET DEFAULT 'SUBMITTED';

@@ -1,0 +1,37 @@
+export declare const env: {
+    NODE_ENV: "development" | "production" | "test";
+    HOST: string;
+    PORT: number;
+    DATABASE_URL: string;
+    BETTER_AUTH_SECRET: string;
+    BETTER_AUTH_URL: string;
+    CLIENT_ORIGIN: string;
+    AWS_REGION: string;
+    EMAIL_PROVIDER: "nodemailer" | "sendgrid" | "resend" | "smtp-dev";
+    EMAIL_FROM_NAME: string;
+    SMTP_PORT: number;
+    SMTPDEV_HOST: string;
+    SMTPDEV_PORT: number;
+    SMTPDEV_SECURE: boolean;
+    MODERATOR_ORIGIN: string;
+    BACK_OFFICE_ORIGIN: string;
+    AWS_ACCESS_KEY_ID?: string | undefined;
+    AWS_SECRET_ACCESS_KEY?: string | undefined;
+    AWS_S3_BUCKET?: string | undefined;
+    AWS_S3_BASE_URL?: string | undefined;
+    EMAIL_FROM?: string | undefined;
+    SMTP_HOST?: string | undefined;
+    SMTP_SECURE?: boolean | undefined;
+    SMTP_USER?: string | undefined;
+    SMTP_PASS?: string | undefined;
+    SENDGRID_API_KEY?: string | undefined;
+    RESEND_API_KEY?: string | undefined;
+    SMTPDEV_USER?: string | undefined;
+    SMTPDEV_PASS?: string | undefined;
+    GITHUB_CLIENT_ID?: string | undefined;
+    GITHUB_CLIENT_SECRET?: string | undefined;
+    GOOGLE_CLIENT_ID?: string | undefined;
+    GOOGLE_CLIENT_SECRET?: string | undefined;
+};
+export type Env = typeof env;
+//# sourceMappingURL=env.d.ts.map

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../src/modules/users/users.service.ts"],
+  "sourcesContent": ["import { UsersRepository } from './users.repository';\nimport { LoanApplicationsRepository } from '../loan-applications/loan-applications.repository';\nimport { notFound } from '../../lib/errors';\n\nexport class UsersService {\n  constructor(\n    private readonly repo = new UsersRepository(),\n    private readonly appsRepo = new LoanApplicationsRepository(),\n  ) {}\n\n  async getAll() {\n    return this.repo.findAll();\n  }\n\n  async getById(id: string) {\n    const found = await this.repo.findById(id);\n    if (!found) throw notFound('User not found');\n    const comments = await this.repo.findNotesByUser(id);\n    return { ...found, comments };\n  }\n\n  async getApplicationsByUser(userId: string) {\n    await this.getById(userId); // ensure user exists\n    return this.appsRepo.findByUser(userId);\n  }\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,mBAAgC;AAChC,+BAA2C;AAC3C,oBAAyB;AAElB,MAAM,aAAa;AAAA,EACxB,YACmB,OAAO,IAAI,6BAAgB,GAC3B,WAAW,IAAI,oDAA2B,GAC3D;AAFiB;AACA;AAAA,EAChB;AAAA,EAEH,MAAM,SAAS;AACb,WAAO,KAAK,KAAK,QAAQ;AAAA,EAC3B;AAAA,EAEA,MAAM,QAAQ,IAAY;AACxB,UAAM,QAAQ,MAAM,KAAK,KAAK,SAAS,EAAE;AACzC,QAAI,CAAC;AAAO,gBAAM,wBAAS,gBAAgB;AAC3C,UAAM,WAAW,MAAM,KAAK,KAAK,gBAAgB,EAAE;AACnD,WAAO,EAAE,GAAG,OAAO,SAAS;AAAA,EAC9B;AAAA,EAEA,MAAM,sBAAsB,QAAgB;AAC1C,UAAM,KAAK,QAAQ,MAAM;AACzB,WAAO,KAAK,SAAS,WAAW,MAAM;AAAA,EACxC;AACF;",
+  "names": []
+}

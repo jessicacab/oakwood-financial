@@ -1,0 +1,1 @@
+{"version":3,"file":"sendgrid.provider.d.ts","sourceRoot":"","sources":["../../../../../../../src/lib/email/providers/sendgrid.provider.ts"],"names":[],"mappings":"AASA,OAAO,KAAK,EAAE,cAAc,EAAE,YAAY,EAAE,UAAU,EAAE,MAAM,UAAU,CAAC;AAGzE,qBAAa,gBAAiB,YAAW,cAAc;;IAK/C,IAAI,CAAC,OAAO,EAAE,YAAY,GAAG,OAAO,CAAC,UAAU,CAAC;CAevD"}

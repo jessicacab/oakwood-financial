@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../src/plugins/db.plugin.ts"],
+  "sourcesContent": ["import fp from 'fastify-plugin';\nimport type { FastifyPluginAsync } from 'fastify';\nimport { db } from '../db';\n\ndeclare module 'fastify' {\n  interface FastifyInstance {\n    db: typeof db;\n  }\n}\n\nconst dbPlugin: FastifyPluginAsync = async (fastify) => {\n  fastify.decorate('db', db);\n\n  fastify.addHook('onClose', async () => {\n    fastify.log.info('DB connection closed.');\n  });\n};\n\nexport default fp(dbPlugin, { name: 'db' });\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,4BAAe;AAEf,gBAAmB;AAQnB,MAAM,WAA+B,OAAO,YAAY;AACtD,UAAQ,SAAS,MAAM,YAAE;AAEzB,UAAQ,QAAQ,WAAW,YAAY;AACrC,YAAQ,IAAI,KAAK,uBAAuB;AAAA,EAC1C,CAAC;AACH;AAEA,IAAO,wBAAQ,sBAAAA,SAAG,UAAU,EAAE,MAAM,KAAK,CAAC;",
+  "names": ["fp"]
+}

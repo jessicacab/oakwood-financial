@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../src/modules/payments/payments.service.ts"],
+  "sourcesContent": ["// Payments service \u2013 business logic goes here\nexport class PaymentsService {}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACO,MAAM,gBAAgB;AAAC;",
+  "names": []
+}

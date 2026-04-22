@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../src/types/users.types.ts"],
+  "sourcesContent": ["import { z } from 'zod';\n\nexport const userSchema = z.object({\n  id: z.string(),\n  name: z.string(),\n  email: z.string().email(),\n  emailVerified: z.boolean(),\n  image: z.string().nullable(),\n  firstName: z.string(),\n  lastName: z.string(),\n  idNumber: z.string().nullable(),\n  phoneNumber: z.string().nullable(),\n  createdAt: z.string(),\n  updatedAt: z.string(),\n  banned: z.boolean().nullable(),\n  banReason: z.string().nullable(),\n  banExpires: z.string().nullable(),\n});\n\nexport const userParamsSchema = z.object({\n  id: z.string(),\n});\n\nexport type User = z.infer<typeof userSchema>;\nexport type UserParams = z.infer<typeof userParamsSchema>;\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,iBAAkB;AAEX,MAAM,aAAa,aAAE,OAAO;AAAA,EACjC,IAAI,aAAE,OAAO;AAAA,EACb,MAAM,aAAE,OAAO;AAAA,EACf,OAAO,aAAE,OAAO,EAAE,MAAM;AAAA,EACxB,eAAe,aAAE,QAAQ;AAAA,EACzB,OAAO,aAAE,OAAO,EAAE,SAAS;AAAA,EAC3B,WAAW,aAAE,OAAO;AAAA,EACpB,UAAU,aAAE,OAAO;AAAA,EACnB,UAAU,aAAE,OAAO,EAAE,SAAS;AAAA,EAC9B,aAAa,aAAE,OAAO,EAAE,SAAS;AAAA,EACjC,WAAW,aAAE,OAAO;AAAA,EACpB,WAAW,aAAE,OAAO;AAAA,EACpB,QAAQ,aAAE,QAAQ,EAAE,SAAS;AAAA,EAC7B,WAAW,aAAE,OAAO,EAAE,SAAS;AAAA,EAC/B,YAAY,aAAE,OAAO,EAAE,SAAS;AAClC,CAAC;AAEM,MAAM,mBAAmB,aAAE,OAAO;AAAA,EACvC,IAAI,aAAE,OAAO;AACf,CAAC;",
+  "names": []
+}

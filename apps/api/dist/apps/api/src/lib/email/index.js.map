@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../src/lib/email/index.ts"],
+  "sourcesContent": ["export type { IEmailProvider, EmailPayload, SendResult } from './types';\nexport { EmailService, emailService } from './email.service';\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AACA,mBAA2C;",
+  "names": []
+}

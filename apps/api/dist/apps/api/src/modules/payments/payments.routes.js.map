@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../src/modules/payments/payments.routes.ts"],
+  "sourcesContent": ["import type { FastifyInstance } from 'fastify';\n\nexport async function paymentsRoutes(fastify: FastifyInstance) {\n  fastify.get('/', async () => {\n    return { message: 'payments routes \u2013 wip' };\n  });\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEA,eAAsB,eAAe,SAA0B;AAC7D,UAAQ,IAAI,KAAK,YAAY;AAC3B,WAAO,EAAE,SAAS,6BAAwB;AAAA,EAC5C,CAAC;AACH;",
+  "names": []
+}

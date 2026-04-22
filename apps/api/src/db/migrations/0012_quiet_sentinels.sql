@@ -1,0 +1,2 @@
+CREATE TYPE "public"."application_note_visibility" AS ENUM('INTERNAL', 'CUSTOMER');--> statement-breakpoint
+ALTER TABLE "application_notes" ADD COLUMN "visibility" "application_note_visibility" DEFAULT 'INTERNAL' NOT NULL;

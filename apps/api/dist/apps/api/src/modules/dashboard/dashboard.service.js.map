@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../src/modules/dashboard/dashboard.service.ts"],
+  "sourcesContent": ["import { DashboardRepository } from './dashboard.repository';\n\nexport class DashboardService {\n  constructor(private readonly repo = new DashboardRepository()) { }\n\n  async getDashboardData() {\n    const [stats, recentApplications, recentUsers] = await Promise.all([\n      this.repo.getStats(),\n      this.repo.getRecentApplications(),\n      (await this.repo.getRecentUsers()).map(user => ({\n        ...user,\n        status: user.emailVerified ? 'verified' : 'not_verified',\n      })),\n    ]);\n    return { stats, recentApplications, recentUsers };\n  }\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,uBAAoC;AAE7B,MAAM,iBAAiB;AAAA,EAC5B,YAA6B,OAAO,IAAI,qCAAoB,GAAG;AAAlC;AAAA,EAAoC;AAAA,EAEjE,MAAM,mBAAmB;AACvB,UAAM,CAAC,OAAO,oBAAoB,WAAW,IAAI,MAAM,QAAQ,IAAI;AAAA,MACjE,KAAK,KAAK,SAAS;AAAA,MACnB,KAAK,KAAK,sBAAsB;AAAA,OAC/B,MAAM,KAAK,KAAK,eAAe,GAAG,IAAI,WAAS;AAAA,QAC9C,GAAG;AAAA,QACH,QAAQ,KAAK,gBAAgB,aAAa;AAAA,MAC5C,EAAE;AAAA,IACJ,CAAC;AACD,WAAO,EAAE,OAAO,oBAAoB,YAAY;AAAA,EAClD;AACF;",
+  "names": []
+}

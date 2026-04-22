@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../../../src/lib/email/providers/sendgrid.provider.ts"],
+  "sourcesContent": ["/**\n * SendGrid provider\n *\n * Required env vars:\n *   SENDGRID_API_KEY\n *\n * Install: npm install @sendgrid/mail\n */\nimport sgMail from '@sendgrid/mail';\nimport type { IEmailProvider, EmailPayload, SendResult } from '../types';\nimport { env } from '../../../config/env';\n\nexport class SendGridProvider implements IEmailProvider {\n  constructor() {\n    sgMail.setApiKey(env.SENDGRID_API_KEY!);\n  }\n\n  async send(payload: EmailPayload): Promise<SendResult> {\n    const [response] = await sgMail.send({\n      from: payload.from ?? `${env.EMAIL_FROM_NAME} <${env.EMAIL_FROM}>`,\n      to: payload.to,\n      subject: payload.subject,\n      text: payload.text ?? \"\",\n      html: payload.html,\n    });\n\n    // SendGrid returns the message-id in the x-message-id header\n    const messageId =\n      (response.headers as Record<string, string>)['x-message-id'] ?? 'unknown';\n\n    return { messageId };\n  }\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAQA,kBAAmB;AAEnB,iBAAoB;AAEb,MAAM,iBAA2C;AAAA,EACtD,cAAc;AACZ,gBAAAA,QAAO,UAAU,eAAI,gBAAiB;AAAA,EACxC;AAAA,EAEA,MAAM,KAAK,SAA4C;AACrD,UAAM,CAAC,QAAQ,IAAI,MAAM,YAAAA,QAAO,KAAK;AAAA,MACnC,MAAM,QAAQ,QAAQ,GAAG,eAAI,eAAe,KAAK,eAAI,UAAU;AAAA,MAC/D,IAAI,QAAQ;AAAA,MACZ,SAAS,QAAQ;AAAA,MACjB,MAAM,QAAQ,QAAQ;AAAA,MACtB,MAAM,QAAQ;AAAA,IAChB,CAAC;AAGD,UAAM,YACH,SAAS,QAAmC,cAAc,KAAK;AAElE,WAAO,EAAE,UAAU;AAAA,EACrB;AACF;",
+  "names": ["sgMail"]
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "user_loans" ADD COLUMN "fixed_monthly_payment" numeric(15, 2);

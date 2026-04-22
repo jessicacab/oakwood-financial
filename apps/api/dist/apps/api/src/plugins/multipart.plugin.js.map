@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../src/plugins/multipart.plugin.ts"],
+  "sourcesContent": ["import fp from 'fastify-plugin';\nimport multipart from '@fastify/multipart';\nimport type { FastifyPluginAsync } from 'fastify';\n\nconst multipartPlugin: FastifyPluginAsync = async (fastify) => {\n  fastify.register(multipart, {\n    limits: {\n      fileSize: 10 * 1024 * 1024, // 10 MB per file\n      files: 10,                   // max 10 files per request\n      fields: 20,                  // max non-file fields\n    },\n  });\n};\n\nexport default fp(multipartPlugin, { name: 'multipart' });\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,4BAAe;AACf,uBAAsB;AAGtB,MAAM,kBAAsC,OAAO,YAAY;AAC7D,UAAQ,SAAS,iBAAAA,SAAW;AAAA,IAC1B,QAAQ;AAAA,MACN,UAAU,KAAK,OAAO;AAAA;AAAA,MACtB,OAAO;AAAA;AAAA,MACP,QAAQ;AAAA;AAAA,IACV;AAAA,EACF,CAAC;AACH;AAEA,IAAO,+BAAQ,sBAAAC,SAAG,iBAAiB,EAAE,MAAM,YAAY,CAAC;",
+  "names": ["multipart", "fp"]
+}
