@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../../src/modules/installments/installments.repository.ts"],
-  "sourcesContent": ["import { eq } from 'drizzle-orm';\nimport { db } from '../../db';\nimport { loanInstallments } from '../../db/schema/loan-installments.schema';\n\nexport class InstallmentsRepository {\n  async findByLoanId(loanId: string) {\n    return db\n      .select()\n      .from(loanInstallments)\n      .where(eq(loanInstallments.loanId, loanId))\n      .orderBy(loanInstallments.installmentNumber);\n  }\n\n  async findById(id: string) {\n    const [row] = await db\n      .select()\n      .from(loanInstallments)\n      .where(eq(loanInstallments.id, id));\n    return row ?? null;\n  }\n}\n"],
-  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,yBAAmB;AACnB,gBAAmB;AACnB,+BAAiC;AAE1B,MAAM,uBAAuB;AAAA,EAClC,MAAM,aAAa,QAAgB;AACjC,WAAO,aACJ,OAAO,EACP,KAAK,yCAAgB,EACrB,UAAM,uBAAG,0CAAiB,QAAQ,MAAM,CAAC,EACzC,QAAQ,0CAAiB,iBAAiB;AAAA,EAC/C;AAAA,EAEA,MAAM,SAAS,IAAY;AACzB,UAAM,CAAC,GAAG,IAAI,MAAM,aACjB,OAAO,EACP,KAAK,yCAAgB,EACrB,UAAM,uBAAG,0CAAiB,IAAI,EAAE,CAAC;AACpC,WAAO,OAAO;AAAA,EAChB;AACF;",
-  "names": []
-}

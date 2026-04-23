@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../../src/db/schema/index.ts"],
-  "sourcesContent": ["export * from './auth.schema';\nexport * from './loan-products.schema';   // exports loanProducts + loanProductTerms\nexport * from './loan-applications.schema'; // exports loanApplications + applicationNotes\nexport * from './user-loans.schema';\nexport * from './loan-installments.schema';\nexport * from './loan-documents.schema';\n"],
-  "mappings": ";;;;;;;;;;;;;;;AAAA;AAAA;AAAA,2BAAc,0BAAd;AACA,2BAAc,mCADd;AAEA,2BAAc,uCAFd;AAGA,2BAAc,gCAHd;AAIA,2BAAc,uCAJd;AAKA,2BAAc,oCALd;",
-  "names": []
-}

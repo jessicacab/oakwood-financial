@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../../../src/lib/email/templates/welcome.template.ts"],
-  "sourcesContent": ["import { baseTemplate } from './base.template';\n\nexport function welcomeTemplate(name: string): { html: string; text: string } {\n  const html = baseTemplate(`\n    <h2 style=\"margin:0 0 8px;font-size:22px;font-weight:700;color:#1a1a1a;\">\n      Welcome to Oakwood, ${name}!\n    </h2>\n    <p style=\"margin:0 0 24px;font-size:15px;color:#666666;line-height:1.6;\">\n      We're glad to have you on board. Your account is ready \u2014 you can now\n      browse our loan products and start an application whenever you're ready.\n    </p>\n    <a href=\"#\"\n       style=\"display:inline-block;padding:14px 32px;background-color:#c9a96e;\n              color:#ffffff;text-decoration:none;border-radius:8px;\n              font-size:15px;font-weight:600;letter-spacing:0.5px;\">\n      Get Started\n    </a>\n  `);\n\n  const text = [\n    `Welcome to Oakwood, ${name}!`,\n    ``,\n    `Your account is ready. Log in to browse loan products and start an application.`,\n    ``,\n    `\u2014 Oakwood Financial Services`,\n  ].join('\\n');\n\n  return { html, text };\n}\n"],
-  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,kBAA6B;AAEtB,SAAS,gBAAgB,MAA8C;AAC5E,QAAM,WAAO,0BAAa;AAAA;AAAA,4BAEA,IAAI;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,GAY7B;AAED,QAAM,OAAO;AAAA,IACX,uBAAuB,IAAI;AAAA,IAC3B;AAAA,IACA;AAAA,IACA;AAAA,IACA;AAAA,EACF,EAAE,KAAK,IAAI;AAEX,SAAO,EAAE,MAAM,KAAK;AACtB;",
-  "names": []
-}

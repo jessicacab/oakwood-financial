@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../src/db/index.ts"],
-  "sourcesContent": ["import { drizzle } from 'drizzle-orm/postgres-js';\nimport postgres from 'postgres';\nimport { env } from '../config/env';\nimport * as schema from './schema';\n\nconst queryClient = postgres(env.DATABASE_URL);\n\nexport const db = drizzle(queryClient, { schema });\n\nexport type DB = typeof db;\n"],
-  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,yBAAwB;AACxB,sBAAqB;AACrB,iBAAoB;AACpB,aAAwB;AAExB,MAAM,kBAAc,gBAAAA,SAAS,eAAI,YAAY;AAEtC,MAAM,SAAK,4BAAQ,aAAa,EAAE,OAAO,CAAC;",
-  "names": ["postgres"]
-}

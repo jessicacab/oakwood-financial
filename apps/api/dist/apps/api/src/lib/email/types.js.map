@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../../src/lib/email/types.ts"],
-  "sourcesContent": ["export interface EmailPayload {\n  to: string | string[];\n  subject: string;\n  /** Plain-text body (at least one of html/text is required) */\n  text?: string;\n  /** HTML body */\n  html?: string;\n  /** Override the global FROM address for this specific email */\n  from?: string;\n}\n\nexport interface SendResult {\n  messageId: string;\n}\n\n/** Every email provider must implement this contract */\nexport interface IEmailProvider {\n  send(payload: EmailPayload): Promise<SendResult>;\n}\n"],
-  "mappings": ";;;;;;;;;;;;;;AAAA;AAAA;",
-  "names": []
-}

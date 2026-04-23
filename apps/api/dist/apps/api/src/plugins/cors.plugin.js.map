@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../src/plugins/cors.plugin.ts"],
-  "sourcesContent": ["import fp from 'fastify-plugin';\nimport cors from '@fastify/cors';\nimport type { FastifyPluginAsync } from 'fastify';\nimport { env } from '../config/env';\n\nconst corsPlugin: FastifyPluginAsync = async (fastify) => {\n  fastify.register(cors, {\n    origin: [env.CLIENT_ORIGIN, env.MODERATOR_ORIGIN, env.BACK_OFFICE_ORIGIN],\n    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],\n    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],\n    credentials: true,\n    maxAge: 86400,\n  });\n};\n\nexport default fp(corsPlugin, { name: 'cors' });\n"],
-  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,4BAAe;AACf,kBAAiB;AAEjB,iBAAoB;AAEpB,MAAM,aAAiC,OAAO,YAAY;AACxD,UAAQ,SAAS,YAAAA,SAAM;AAAA,IACrB,QAAQ,CAAC,eAAI,eAAe,eAAI,kBAAkB,eAAI,kBAAkB;AAAA,IACxE,SAAS,CAAC,OAAO,QAAQ,OAAO,SAAS,UAAU,SAAS;AAAA,IAC5D,gBAAgB,CAAC,gBAAgB,iBAAiB,kBAAkB;AAAA,IACpE,aAAa;AAAA,IACb,QAAQ;AAAA,EACV,CAAC;AACH;AAEA,IAAO,0BAAQ,sBAAAC,SAAG,YAAY,EAAE,MAAM,OAAO,CAAC;",
-  "names": ["cors", "fp"]
-}

@@ -1,1 +1,0 @@
-{"version":3,"file":"installments.controller.d.ts","sourceRoot":"","sources":["../../../../../../src/modules/installments/installments.controller.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,cAAc,EAAE,YAAY,EAAE,MAAM,SAAS,CAAC;AAW5D,eAAO,MAAM,sBAAsB;IACjC,oFAAoF;mBAC/D,cAAc,SAAS,YAAY;IAMxD,uFAAuF;0BAC3D,cAAc,SAAS,YAAY;CAOhE,CAAC"}

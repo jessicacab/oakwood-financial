@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../../src/modules/payments/payments.repository.ts"],
-  "sourcesContent": ["// Payments repository \u2013 DB queries go here\nexport class PaymentsRepository {}\n"],
-  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACO,MAAM,mBAAmB;AAAC;",
-  "names": []
-}

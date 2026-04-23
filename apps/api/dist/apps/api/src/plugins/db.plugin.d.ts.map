@@ -1,1 +1,0 @@
-{"version":3,"file":"db.plugin.d.ts","sourceRoot":"","sources":["../../../../../src/plugins/db.plugin.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAE,kBAAkB,EAAE,MAAM,SAAS,CAAC;AAClD,OAAO,EAAE,EAAE,EAAE,MAAM,OAAO,CAAC;AAE3B,OAAO,QAAQ,SAAS,CAAC;IACvB,UAAU,eAAe;QACvB,EAAE,EAAE,OAAO,EAAE,CAAC;KACf;CACF;;AAUD,wBAA4C"}

@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../src/db/migrate.ts"],
-  "sourcesContent": ["import 'dotenv/config';\nimport path from 'path';\nimport postgres from 'postgres';\nimport { drizzle } from 'drizzle-orm/postgres-js';\nimport { migrate } from 'drizzle-orm/postgres-js/migrator';\n\nasync function run() {\n  const databaseUrl = process.env.DATABASE_URL;\n\n  if (!databaseUrl) {\n    throw new Error('DATABASE_URL is missing');\n  }\n\n  const client = postgres(databaseUrl, { max: 1 });\n  const db = drizzle(client);\n\n  const migrationsFolder = path.join(__dirname, 'migrations');\n  console.log(`Using migrations folder: ${migrationsFolder}`);\n\n  await migrate(db, { migrationsFolder });\n\n  await client.end();\n\n  console.log('Migration finished successfully');\n}\n\nrun().catch((err) => {\n  console.error(err);\n  process.exit(1);\n});"],
-  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;AAAA,oBAAO;AACP,kBAAiB;AACjB,sBAAqB;AACrB,yBAAwB;AACxB,sBAAwB;AAExB,eAAe,MAAM;AACnB,QAAM,cAAc,QAAQ,IAAI;AAEhC,MAAI,CAAC,aAAa;AAChB,UAAM,IAAI,MAAM,yBAAyB;AAAA,EAC3C;AAEA,QAAM,aAAS,gBAAAA,SAAS,aAAa,EAAE,KAAK,EAAE,CAAC;AAC/C,QAAM,SAAK,4BAAQ,MAAM;AAEzB,QAAM,mBAAmB,YAAAC,QAAK,KAAK,WAAW,YAAY;AAC1D,UAAQ,IAAI,4BAA4B,gBAAgB,EAAE;AAE1D,YAAM,yBAAQ,IAAI,EAAE,iBAAiB,CAAC;AAEtC,QAAM,OAAO,IAAI;AAEjB,UAAQ,IAAI,iCAAiC;AAC/C;AAEA,IAAI,EAAE,MAAM,CAAC,QAAQ;AACnB,UAAQ,MAAM,GAAG;AACjB,UAAQ,KAAK,CAAC;AAChB,CAAC;",
-  "names": ["postgres", "path"]
-}
