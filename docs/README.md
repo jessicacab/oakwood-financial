@@ -1,4 +1,4 @@
-# Oakwood Financial — Application Setup Guide
+# Oakwood Financial — Application Setup Guide and System Overview
 
 This guide covers how to set up and run all four applications in the monorepo:
 
@@ -28,6 +28,8 @@ This guide covers how to set up and run all four applications in the monorepo:
 7. [Building for Production](#building-for-production)
 8. [Docker Builds](#docker-builds)
 9. [Additional Commands](#additional-commands)
+10. [Architecture Overview](#architecture-overview)
+11. [Database Schema](#database-schema)
 
 ---
 
@@ -238,6 +240,7 @@ DATABASE_URL="postgresql://<db-admin-username>:<db-admin-password>@localhost:543
 **3. Run migrations and seed**
 
 ```bash
+npm run db-generate
 npm run db-migrate
 npm run db-seed
 ```
@@ -607,3 +610,299 @@ graph TB
 - **Email provider** is swappable at runtime via the `EMAIL_PROVIDER` env var (options: `nodemailer`, `sendgrid`, `resend`, `smtp-dev`). In `development` mode, OTPs are also printed to the console.
 - **AWS S3** is optional — only required when document upload features are in use.
 - **OAuth** (GitHub, Google) is opt-in — a provider is only activated when both its `CLIENT_ID` and `CLIENT_SECRET` env vars are set.
+
+---
+
+## Database Schema
+
+The following ERD covers all tables defined in `apps/api/src/db/schema/`.
+
+Tables are grouped into four domains:
+- **Auth** — user identity, sessions, OAuth accounts, 2FA (managed by better-auth)
+- **Loan Products** — product catalogue and term options
+- **Loan Lifecycle** — applications, active loans, installments, documents
+- **Check Discounting** — check discounting requests, documents, notes, audit logs, notifications
+
+```mermaid
+erDiagram
+    user {
+        text id PK
+        text firstName
+        text lastName
+        text email
+        text role
+        text idNumber
+        text phoneNumber
+        boolean emailVerified
+        boolean banned
+        boolean twoFactorEnabled
+        timestamp createdAt
+        timestamp updatedAt
+    }
+
+    session {
+        text id PK
+        text userId FK
+        text token
+        text ipAddress
+        text userAgent
+        timestamp expiresAt
+        timestamp createdAt
+        timestamp updatedAt
+    }
+
+    account {
+        text id PK
+        text userId FK
+        text accountId
+        text providerId
+        text accessToken
+        text refreshToken
+        text password
+        timestamp createdAt
+        timestamp updatedAt
+    }
+
+    two_factor {
+        text id PK
+        text userId FK
+        text secret
+        text backupCodes
+    }
+
+    verification {
+        text id PK
+        text identifier
+        text value
+        timestamp expiresAt
+        timestamp createdAt
+        timestamp updatedAt
+    }
+
+    loan_products {
+        text id PK
+        text name
+        text currency
+        numeric minAmount
+        numeric maxAmount
+        numeric originationFee
+        numeric lateFeeFixed
+        numeric lateFeeDailyRate
+        integer gracePeriodDays
+        boolean isActive
+        timestamp createdAt
+    }
+
+    loan_product_terms {
+        text id PK
+        text productId FK
+        integer termMonths
+        numeric interestRate
+        boolean isActive
+        timestamp createdAt
+    }
+
+    loan_applications {
+        text id PK
+        text applicationNumber
+        text userId FK
+        text productId FK
+        text termId FK
+        numeric requestedAmount
+        numeric declaredIncome
+        numeric declaredExpenses
+        text purpose
+        text status
+        timestamp submittedAt
+        timestamp decidedAt
+        timestamp createdAt
+    }
+
+    application_notes {
+        text id PK
+        text applicationId FK
+        text authorId FK
+        text content
+        text visibility
+        timestamp createdAt
+    }
+
+    user_loans {
+        text id PK
+        text loanNumber
+        text userId FK
+        text applicationId FK
+        text productId FK
+        numeric principalAmount
+        text currency
+        integer termMonths
+        numeric interestRate
+        numeric apr
+        numeric originationFee
+        text status
+        numeric fixedMonthlyPayment
+        numeric outstandingPrincipal
+        numeric outstandingInterest
+        numeric outstandingFees
+        timestamp startDate
+        timestamp disbursedAt
+        timestamp closedAt
+        timestamp nextDueDate
+        timestamp createdAt
+        timestamp updatedAt
+    }
+
+    loan_installments {
+        text id PK
+        text loanId FK
+        integer installmentNumber
+        timestamp dueDate
+        numeric principalDue
+        numeric interestDue
+        numeric feesDue
+        numeric totalDue
+        numeric principalPaid
+        numeric interestPaid
+        numeric feesPaid
+        numeric totalPaid
+        text status
+        timestamp paidAt
+        timestamp createdAt
+    }
+
+    loan_documents {
+        text id PK
+        text loanId FK
+        text applicationId FK
+        text uploadedBy FK
+        text type
+        text storageProvider
+        text storageKey
+        text fileName
+        text mimeType
+        integer sizeBytes
+        text checksum
+        text status
+        jsonb metadata
+        timestamp uploadedAt
+    }
+
+    check_discounting_limits {
+        text id PK
+        text userId FK
+        text updatedBy FK
+        numeric maxLimit
+        text currency
+        boolean isBlocked
+        text blockedReason
+        timestamp createdAt
+        timestamp updatedAt
+    }
+
+    check_discounting_requests {
+        text id PK
+        text requestNumber
+        text userId FK
+        text status
+        numeric checkAmount
+        text currency
+        text checkDate
+        text checkNumber
+        text checkType
+        text issuerName
+        text bankName
+        text additionalNotes
+        numeric limitAtSubmission
+        numeric usedAtSubmission
+        timestamp createdAt
+        timestamp updatedAt
+        timestamp resolvedAt
+    }
+
+    check_discounting_documents {
+        text id PK
+        text requestId FK
+        text userId FK
+        text verifiedBy FK
+        text documentType
+        text status
+        text storageKey
+        text fileName
+        text mimeType
+        integer sizeBytes
+        text rejectionReason
+        timestamp uploadedAt
+        timestamp verifiedAt
+    }
+
+    check_discounting_notes {
+        text id PK
+        text requestId FK
+        text authorId FK
+        text taskDoneBy FK
+        text content
+        text visibility
+        boolean isTask
+        text taskDueDate
+        boolean taskDone
+        timestamp taskDoneAt
+        timestamp createdAt
+    }
+
+    check_discounting_audit_logs {
+        text id PK
+        text requestId FK
+        text actorId FK
+        text event
+        jsonb metadata
+        timestamp createdAt
+    }
+
+    check_discounting_notifications {
+        text id PK
+        text requestId FK
+        text userId FK
+        text channel
+        text subject
+        text body
+        boolean isRead
+        timestamp readAt
+        timestamp sentAt
+    }
+
+    %% Auth relationships
+    user ||--o{ session : "has"
+    user ||--o{ account : "has"
+    user ||--o| two_factor : "has"
+
+    %% Loan product relationships
+    loan_products ||--o{ loan_product_terms : "has terms"
+
+    %% Loan application relationships
+    user ||--o{ loan_applications : "submits"
+    loan_products ||--o{ loan_applications : "applied for"
+    loan_product_terms ||--o{ loan_applications : "selected in"
+    loan_applications ||--o{ application_notes : "has"
+    user ||--o{ application_notes : "authors"
+
+    %% Loan lifecycle relationships
+    loan_applications ||--o| user_loans : "becomes"
+    user ||--o{ user_loans : "holds"
+    loan_products ||--o{ user_loans : "funds"
+    user_loans ||--o{ loan_installments : "has"
+
+    %% Document relationships
+    user_loans ||--o{ loan_documents : "has"
+    loan_applications ||--o{ loan_documents : "has"
+    user ||--o{ loan_documents : "uploads"
+
+    %% Check discounting relationships
+    user ||--o| check_discounting_limits : "has limit"
+    user ||--o{ check_discounting_requests : "submits"
+    check_discounting_requests ||--o{ check_discounting_documents : "has"
+    check_discounting_requests ||--o{ check_discounting_notes : "has"
+    check_discounting_requests ||--o{ check_discounting_audit_logs : "logs"
+    check_discounting_requests ||--o{ check_discounting_notifications : "triggers"
+    user ||--o{ check_discounting_documents : "uploads"
+    user ||--o{ check_discounting_notes : "authors"
+```
